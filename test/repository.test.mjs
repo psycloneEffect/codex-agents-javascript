@@ -43,6 +43,23 @@ describe('changelog-writer', () => {
   });
 });
 
+describe('readme-update', () => {
+  for (const heading of ['Installation', 'インストール']) {
+    it(`maps a package.json change to the README heading "${heading}"`, (t) => {
+      const cwd = project(t, { 'README.md': `# x\n\n## ${heading}\n`, 'package.json': { name: 'x' } });
+      git(cwd, 'init', '-q', '-b', 'main');
+      git(cwd, 'add', '.');
+      git(cwd, 'commit', '-qm', 'chore: init');
+      git(cwd, 'switch', '-qc', 'feature');
+      addFiles(cwd, { 'package.json': { name: 'x', engines: { node: '>=22' } } });
+      git(cwd, 'commit', '-qam', 'chore: require Node.js 22');
+      const { stdout, status } = runSkill('readme-update/readme-update', ['--base', 'main'], cwd);
+      assert.equal(status, 0);
+      assert.ok(stdout.includes(`${heading} (L3)`), stdout);
+    });
+  }
+});
+
 describe('dev-skills', () => {
   it('finds every bundled skill consistent', () => {
     const result = runSkill('dev-skills/skill-registry', ['audit']);

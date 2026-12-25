@@ -2,7 +2,7 @@
 name: readme-update
 description: Finds the parts of the README that need updating for the current changes (git diff) and updates them. Use for "update the README" or "$readme-update".
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # readme-update
@@ -42,4 +42,5 @@ Analyzes the files changed since the base branch and works out which README sect
 
 | Version | Date | Changes |
 |---|---|---|
+| 1.0.1 | 2026-12-25 | Recognize Japanese README headings again (dropped by the English translation) |
 | 1.0.0 | 2026-12-18 | Initial release (port of readme-update 1.0.0 from claude-agents-python, with a check that npm scripts exist) |
