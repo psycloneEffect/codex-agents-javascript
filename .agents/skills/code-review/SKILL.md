@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: JavaScript / TypeScript のコードを、可読性・正しさ・セキュリティ・パフォーマンスの観点で統一的にレビューする。「レビューして」「/code-review」で使用。
+description: JavaScript / TypeScript のコードを、可読性・正しさ・セキュリティ・パフォーマンスの観点で統一的にレビューする。「レビューして」「$code-review」で使用。
 metadata:
   version: "1.0.0"
 ---
@@ -12,14 +12,14 @@ metadata:
 
 ## 使うタイミング
 - PR・差分・指定ファイルのレビュー依頼
-- `/code-review [パス]`
+- `$code-review [パス]`
 
 ## 手順
 1. 同じフォルダの [checklist.md](checklist.md) を読む。「§4 チーム固有の規約」と「§5 よくある指摘パターン」を最優先の観点とする。
 2. 対象を確定する（引数のパス、なければ `git diff --name-only` の変更ファイル）。
 3. 補助スクリプトで機械的な所見を得る。
    ```bash
-   node .Codex/skills/code-review/scripts/review.mjs <ファイル ...>
+   node .agents/skills/code-review/scripts/review.mjs <ファイル ...>
    ```
 4. 所見を起点に、`checklist.md` の §1〜§3 に沿って以下を確認する。
    - 可読性: 責務の分離、命名の意図、コメントと実装の乖離
@@ -66,4 +66,4 @@ High: n / Medium: n / Low: n
 
 | Version | Date | 内容 |
 |---|---|---|
-| 1.0.0 | 2026-12-18 | 初版（Codex-agents-python の code-review 1.2.0 を JS/TS 用に移植） |
+| 1.0.0 | 2026-12-18 | 初版（claude-agents-python の code-review 1.2.0 を JS/TS 用に移植） |

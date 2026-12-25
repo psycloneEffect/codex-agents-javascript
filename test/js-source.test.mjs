@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import { describe, it } from 'node:test';
-import { JsSource } from '../.claude/skills/_shared/js-source.mjs';
+import { JsSource } from '../.agents/skills/_shared/js-source.mjs';
 import { project } from './helpers.mjs';
 
 const names = (text, path = 'a.js') => new JsSource(path, text).functions.map((fn) => fn.name);

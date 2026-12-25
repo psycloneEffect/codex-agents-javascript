@@ -1,6 +1,6 @@
 ---
 name: commit-msg
-description: ステージ済みの変更内容から Conventional Commits 規約に沿ったコミットメッセージを生成する。「コミットメッセージ作って」「/commit-msg」で使用。
+description: ステージ済みの変更内容から Conventional Commits 規約に沿ったコミットメッセージを生成する。「コミットメッセージ作って」「$commit-msg」で使用。
 metadata:
   version: "1.0.0"
 ---
@@ -12,13 +12,13 @@ metadata:
 
 ## 使うタイミング
 - コミット直前
-- `/commit-msg`
+- `$commit-msg`
 
 ## 手順
 1. ステージ済みの変更がなければ、その旨を伝えて終了する（勝手に `git add` しない）。
 2. 補助スクリプトで推定種別・スコープ・テンプレートを得る。
    ```bash
-   node .Codex/skills/commit-msg/scripts/commit-msg.mjs
+   node .agents/skills/commit-msg/scripts/commit-msg.mjs
    ```
 3. `git diff --cached` を読み、以下を書く。
    - 件名: 命令形・現在形、何をしたか（72 文字以内、末尾に句点なし）
@@ -27,7 +27,7 @@ metadata:
 4. 変更が複数の目的を含む場合は、コミット分割を提案する。`package.json` だけ、またはロックファイルだけがステージされている場合は、もう一方の入れ忘れを確認する。
 5. 規約チェックを通し、メッセージを提示する。**コミットの実行はユーザーが行う。**
    ```bash
-   node .Codex/skills/commit-msg/scripts/commit-msg.mjs --validate "feat(auth): add SSO login"
+   node .agents/skills/commit-msg/scripts/commit-msg.mjs --validate "feat(auth): add SSO login"
    ```
 
 ## 出力フォーマット
@@ -50,4 +50,4 @@ feat(auth): add SSO login via OIDC
 
 | Version | Date | 内容 |
 |---|---|---|
-| 1.0.0 | 2026-12-18 | 初版（Codex-agents-python の commit-msg 1.0.0 を JS/TS のファイル構成用に移植） |
+| 1.0.0 | 2026-12-18 | 初版（claude-agents-python の commit-msg 1.0.0 を JS/TS のファイル構成用に移植） |

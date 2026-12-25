@@ -1,6 +1,6 @@
 ---
 name: refactor
-description: JavaScript / TypeScript の重複排除・関数分割・責務整理などのリファクタリングを提案する。「リファクタして」「整理して」「/refactor」で使用。
+description: JavaScript / TypeScript の重複排除・関数分割・責務整理などのリファクタリングを提案する。「リファクタして」「整理して」「$refactor」で使用。
 metadata:
   version: "1.0.0"
 ---
@@ -12,13 +12,13 @@ metadata:
 
 ## 使うタイミング
 - 機能追加前の下準備、レビューで「読みにくい」と指摘されたとき
-- `/refactor <パス>`
+- `$refactor <パス>`
 
 ## 手順
 1. 対象にテストがあるか確認する。ない場合は先に `test-gen` で特性テスト（現状の振る舞いを固定するテスト）を作るよう提案する。
 2. 補助スクリプトで臭いを検出する。
    ```bash
-   node .Codex/skills/refactor/scripts/refactor-scan.mjs <パス ...>
+   node .agents/skills/refactor/scripts/refactor-scan.mjs <パス ...>
    ```
 3. 優先度を付ける（変更頻度が高い・バグが多い箇所を優先）。
 4. 1 つの提案 = 1 つの手法 = 1 コミットの粒度で、Before/After のコードを示す。
@@ -57,4 +57,4 @@ metadata:
 
 | Version | Date | 内容 |
 |---|---|---|
-| 1.0.0 | 2026-12-18 | 初版（Codex-agents-python の refactor 1.0.0 を移植。引数の上限を 5 から 4 に変更） |
+| 1.0.0 | 2026-12-18 | 初版（claude-agents-python の refactor 1.0.0 を移植。引数の上限を 5 から 4 に変更） |

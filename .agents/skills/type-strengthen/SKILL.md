@@ -1,6 +1,6 @@
 ---
 name: type-strengthen
-description: TypeScript の型を強化し（any 排除・型ガード追加・strict 設定の確認）、JavaScript には JSDoc + checkJs で型検査を導入する。「型を厳しくして」「any を消して」「JS に型を付けたい」「/type-strengthen」で使用。
+description: TypeScript の型を強化し（any 排除・型ガード追加・strict 設定の確認）、JavaScript には JSDoc + checkJs で型検査を導入する。「型を厳しくして」「any を消して」「JS に型を付けたい」「$type-strengthen」で使用。
 metadata:
   version: "1.0.0"
 ---
@@ -12,12 +12,12 @@ TypeScript では `any`、`as any`、`@ts-ignore`、非 null アサーション�
 
 ## 使うタイミング
 - 型安全性の底上げ、`strict` や `checkJs` の有効化の準備、ランタイムエラーの予防
-- `/type-strengthen [パス]`
+- `$type-strengthen [パス]`
 
 ## 手順
 1. 補助スクリプトで弱い型の箇所と設定の監査結果を得る。
    ```bash
-   node .Codex/skills/type-strengthen/scripts/type-strengthen.mjs src
+   node .agents/skills/type-strengthen/scripts/type-strengthen.mjs src
    ```
 2. 各箇所の置き換え方針を決める。
    - 外部入力（API レスポンス・`JSON.parse`）: `unknown` + 型ガード、またはスキーマ検証（Zod 等）
@@ -56,4 +56,4 @@ TypeScript へ移行しなくても型検査はできる。
 
 | Version | Date | 内容 |
 |---|---|---|
-| 1.0.0 | 2026-12-18 | 初版（Codex-agents-python の type-strengthen 1.0.0 を移植。JavaScript の JSDoc 型検査に対応） |
+| 1.0.0 | 2026-12-18 | 初版（claude-agents-python の type-strengthen 1.0.0 を移植。JavaScript の JSDoc 型検査に対応） |

@@ -1,6 +1,6 @@
 ---
 name: perf-review
-description: N+1 問題・直列 await・線形探索の繰り返し・同期 I/O など、JavaScript / TypeScript の性能劣化を指摘するレビュー。「遅い原因を見て」「/perf-review」で使用。
+description: N+1 問題・直列 await・線形探索の繰り返し・同期 I/O など、JavaScript / TypeScript の性能劣化を指摘するレビュー。「遅い原因を見て」「$perf-review」で使用。
 metadata:
   version: "1.0.0"
 ---
@@ -12,12 +12,12 @@ metadata:
 
 ## 使うタイミング
 - レスポンス劣化の調査、データ量が増える機能のレビュー
-- `/perf-review [パス]`
+- `$perf-review [パス]`
 
 ## 手順
 1. 補助スクリプトでパターンを検出する。
    ```bash
-   node .Codex/skills/perf-review/scripts/perf-review.mjs <パス ...>
+   node .agents/skills/perf-review/scripts/perf-review.mjs <パス ...>
    ```
 2. 各所見について以下を確認する。
    - ループの反復回数が入力サイズに比例するか（定数回なら優先度を下げる）
@@ -62,4 +62,4 @@ metadata:
 
 | Version | Date | 内容 |
 |---|---|---|
-| 1.0.0 | 2026-12-18 | 初版（Codex-agents-python の perf-review 1.0.0 を移植。非同期・イベントループ関連のルールを追加） |
+| 1.0.0 | 2026-12-18 | 初版（claude-agents-python の perf-review 1.0.0 を移植。非同期・イベントループ関連のルールを追加） |

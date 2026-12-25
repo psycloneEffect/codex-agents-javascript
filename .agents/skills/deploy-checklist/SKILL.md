@@ -1,6 +1,6 @@
 ---
 name: deploy-checklist
-description: 本番デプロイ前の確認項目をチェックリスト形式で提示する。チームの過去の障害事例を反映する。「デプロイ前チェック」「/deploy-checklist」で使用。
+description: 本番デプロイ前の確認項目をチェックリスト形式で提示する。チームの過去の障害事例を反映する。「デプロイ前チェック」「$deploy-checklist」で使用。
 metadata:
   version: "1.0.0"
 ---
@@ -12,7 +12,7 @@ metadata:
 
 ## 使うタイミング
 - 本番リリース前、npm への公開前、リリース判定会議の準備
-- `/deploy-checklist`
+- `$deploy-checklist`
 
 ## 手順
 1. スキルフォルダの `incidents.md` を読む（なければ作成を提案）。書式:
@@ -23,7 +23,7 @@ metadata:
    タグは `general`（常に表示）か、構成の名前 `dependency` / `frontend` / `migration` / `container` / `env` / `flag` / `npm`。構成が検出されたものだけ表示される。
 2. 補助スクリプトでチェックリストを生成する。
    ```bash
-   node .Codex/skills/deploy-checklist/scripts/deploy-checklist.mjs
+   node .agents/skills/deploy-checklist/scripts/deploy-checklist.mjs
    ```
 3. 今回の差分（`git diff <base>...HEAD`）を読み、変更内容固有のリスク項目を追加する。
 4. 各項目に担当者・確認結果を記入できる形で提示する。**Codex 自身はデプロイも npm publish も実行しない。**
@@ -51,4 +51,4 @@ metadata:
 
 | Version | Date | 内容 |
 |---|---|---|
-| 1.0.0 | 2026-12-18 | 初版（Codex-agents-python の deploy-checklist 1.0.0 を移植。Node.js・フロントエンド・npm の項目を追加） |
+| 1.0.0 | 2026-12-18 | 初版（claude-agents-python の deploy-checklist 1.0.0 を移植。Node.js・フロントエンド・npm の項目を追加） |

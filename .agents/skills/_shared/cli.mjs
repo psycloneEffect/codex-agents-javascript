@@ -11,7 +11,7 @@ export const JS_EXTENSIONS = ['.js', '.mjs', '.cjs', '.jsx', '.ts', '.mts', '.ct
 export const FENCE = '```';
 
 const EXCLUDE_DIRS = new Set([
-  '.git', '.claude', 'node_modules', 'vendor', 'dist', 'build', 'out', 'coverage',
+  '.git', '.agents', '.codex', '.claude', 'node_modules', 'vendor', 'dist', 'build', 'out', 'coverage',
   '.next', '.nuxt', '.output', '.svelte-kit', '.turbo', '.cache', '.vercel', '.wrangler',
 ]);
 

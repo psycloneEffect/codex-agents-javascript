@@ -1,6 +1,6 @@
 ---
 name: dev-skills
-description: JavaScript / TypeScript 開発用 20 スキルの親（ハブ）。依頼内容から適切なスキルを選び、レビュー・リリースなどの連携フローで順に呼び出す。「どのスキルを使う？」「PR 出す前に一通りチェック」「リリース準備」「/dev-skills」で使用。
+description: JavaScript / TypeScript 開発用 20 スキルの親（ハブ）。依頼内容から適切なスキルを選び、レビュー・リリースなどの連携フローで順に呼び出す。「どのスキルを使う？」「PR 出す前に一通りチェック」「リリース準備」「$dev-skills」で使用。
 metadata:
   version: "1.0.0"
 ---
@@ -8,7 +8,7 @@ metadata:
 # dev-skills
 
 ## 概要
-`.Codex/skills/` 配下の 20 スキルの親スキル。役割は次の 3 つで、個々の処理は各子スキルに委譲する。
+`.agents/skills/` 配下の 20 スキルの親スキル。役割は次の 3 つで、個々の処理は各子スキルに委譲する。
 
 1. **ルーティング**: 依頼に合う子スキルを選ぶ
 2. **ワークフロー**: 複数スキルを決まった順序で連携させる
@@ -17,7 +17,7 @@ metadata:
 ## 使うタイミング
 - どのスキルを使えばよいか分からない依頼
 - 「PR 前に一通り」「リリース準備して」など、複数スキルにまたがる依頼
-- スキル群の一覧・バージョン確認（`/dev-skills list`）
+- スキル群の一覧・バージョン確認（`$dev-skills list`）
 
 ## スキルカタログ
 | カテゴリ | スキル | 用途 | 主な入力 |
@@ -45,11 +45,11 @@ metadata:
 
 各スキルのバージョンは次のコマンドで確認する（本表には書かない。二重管理を避けるため）。
 ```bash
-node .Codex/skills/dev-skills/scripts/skill-registry.mjs list
+node .agents/skills/dev-skills/scripts/skill-registry.mjs list
 ```
 
 ## ルーティング規則
-1. ユーザーがスキル名（`/xxx`）を指定した場合は、それを使う。本スキルは介入しない。
+1. ユーザーがスキル名（`$xxx`）を指定した場合は、それを使う。本スキルは介入しない。
 2. 依頼が 1 つの目的なら、カタログの「用途」で最も近い子スキルを 1 つ選び、その SKILL.md の手順に従う。
 3. 依頼が複数の目的を含む、または下記ワークフローの名前・意図に一致する場合は、ワークフローを実行する。
 4. 該当する子スキルがない場合は、無理に当てはめず通常どおり対応する。新スキル化の候補なら最後に一言提案する。
@@ -126,9 +126,9 @@ node .Codex/skills/dev-skills/scripts/skill-registry.mjs list
 
 変更時は対象スキルの「バージョン履歴」表に 1 行追記し、次の検査が通ることを確認する。
 ```bash
-node .Codex/skills/dev-skills/scripts/skill-registry.mjs audit
+node .agents/skills/dev-skills/scripts/skill-registry.mjs audit
 ```
 
 | Version | Date | 内容 |
 |---|---|---|
-| 1.0.0 | 2026-12-18 | 初版（Codex-agents-python の dev-skills 1.0.0 を移植。共通処理を `_shared/` に分離） |
+| 1.0.0 | 2026-12-18 | 初版（claude-agents-python の dev-skills 1.0.0 を移植。共通処理を `_shared/` に分離） |

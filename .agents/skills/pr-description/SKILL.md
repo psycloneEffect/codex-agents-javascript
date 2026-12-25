@@ -1,6 +1,6 @@
 ---
 name: pr-description
-description: リポジトリの PR テンプレートに沿って、コミット履歴と変更ファイルから PR の説明文を作成する。「PR の説明書いて」「/pr-description」で使用。
+description: リポジトリの PR テンプレートに沿って、コミット履歴と変更ファイルから PR の説明文を作成する。「PR の説明書いて」「$pr-description」で使用。
 metadata:
   version: "1.0.0"
 ---
@@ -12,12 +12,12 @@ metadata:
 
 ## 使うタイミング
 - PR 作成前
-- `/pr-description [--base main]`
+- `$pr-description [--base main]`
 
 ## 手順
 1. 補助スクリプトでテンプレートに沿った下書きを得る（テンプレートがなければ既定の 5 見出し）。
    ```bash
-   node .Codex/skills/pr-description/scripts/pr-description.mjs --base main
+   node .agents/skills/pr-description/scripts/pr-description.mjs --base main
    ```
 2. `git diff <base>...HEAD` を読み、`TODO` の箇所を書く。
    - 概要: なぜこの変更が必要か（What より Why）
@@ -41,4 +41,4 @@ metadata:
 
 | Version | Date | 内容 |
 |---|---|---|
-| 1.0.0 | 2026-12-18 | 初版（Codex-agents-python の pr-description 1.0.0 を移植） |
+| 1.0.0 | 2026-12-18 | 初版（claude-agents-python の pr-description 1.0.0 を移植） |

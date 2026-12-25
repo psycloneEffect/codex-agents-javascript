@@ -52,4 +52,14 @@ Changesetsやsemantic-releaseで自動生成しているプロジェクトでは
 
 ## 報告の形式
 
-更新したファイルと、追加・変更した内容の要約。実行して確認したコマンドがあればその結果も。"""
+更新したファイルと、追加・変更した内容の要約。実行して確認したコマンドがあればその結果も。
+
+## 使うスキル
+
+作業を始める前に、次のスキルの SKILL.md を読み、その手順に従うこと。
+
+- `$doc-gen`（`.agents/skills/doc-gen/SKILL.md`）
+- `$readme-update`（`.agents/skills/readme-update/SKILL.md`）
+- `$changelog-writer`（`.agents/skills/changelog-writer/SKILL.md`）
+- `$api-doc`（`.agents/skills/api-doc/SKILL.md`）
+"""

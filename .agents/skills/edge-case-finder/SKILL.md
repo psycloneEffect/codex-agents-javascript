@@ -1,6 +1,6 @@
 ---
 name: edge-case-finder
-description: JavaScript / TypeScript の関数の引数から境界値・異常系・例外パターンを列挙する。「境界値を洗い出して」「エッジケース」「/edge-case-finder」で使用。
+description: JavaScript / TypeScript の関数の引数から境界値・異常系・例外パターンを列挙する。「境界値を洗い出して」「エッジケース」「$edge-case-finder」で使用。
 metadata:
   version: "1.0.0"
 ---
@@ -12,12 +12,12 @@ metadata:
 
 ## 使うタイミング
 - テスト設計の前段、`test-gen` と組み合わせた網羅性の向上
-- `/edge-case-finder <ファイル> [関数名]`
+- `$edge-case-finder <ファイル> [関数名]`
 
 ## 手順
 1. 補助スクリプトで型由来のケースを得る。関数名を省くと最上位の関数すべてが対象になる。
    ```bash
-   node .Codex/skills/edge-case-finder/scripts/edge-case-finder.mjs src/cart.js addItem
+   node .agents/skills/edge-case-finder/scripts/edge-case-finder.mjs src/cart.js addItem
    ```
 2. 実装を読み、以下のドメイン固有ケースを追加する。
    - 分岐条件の境界（`if (x > 10)` なら 10, 11）
@@ -47,4 +47,4 @@ metadata:
 
 | Version | Date | 内容 |
 |---|---|---|
-| 1.0.0 | 2026-12-18 | 初版（Codex-agents-python の edge-case-finder 1.0.0 を移植。JSDoc 型とリテラル型の選択肢に対応） |
+| 1.0.0 | 2026-12-18 | 初版（claude-agents-python の edge-case-finder 1.0.0 を移植。JSDoc 型とリテラル型の選択肢に対応） |

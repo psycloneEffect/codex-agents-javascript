@@ -1,7 +1,7 @@
 {
-  "name": "claude-agents-javascript",
+  "name": "codex-agents-javascript",
   "version": "1.0.0",
-  "description": "JavaScript / TypeScript 個人開発向けの Claude Code サブエージェントとスキル",
+  "description": "JavaScript / TypeScript 個人開発向けの Codex サブエージェントとスキル",
   "private": true,
   "license": "MIT",
   "type": "module",
@@ -10,6 +10,6 @@
   },
   "scripts": {
     "test": "node --test \"test/*.test.mjs\"",
-    "audit:skills": "node .claude/skills/dev-skills/scripts/skill-registry.mjs audit"
+    "audit:skills": "node .agents/skills/dev-skills/scripts/skill-registry.mjs audit"
   }
 }

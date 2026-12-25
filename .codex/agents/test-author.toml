@@ -42,4 +42,13 @@ UIは、利用者から見える振る舞いをTesting Libraryの `getByRole` �
 
 ## 報告の形式
 
-追加したテストの一覧と、それぞれ何を保証しているか。カバーできていないと自覚している領域も明記する。"""
+追加したテストの一覧と、それぞれ何を保証しているか。カバーできていないと自覚している領域も明記する。
+
+## 使うスキル
+
+作業を始める前に、次のスキルの SKILL.md を読み、その手順に従うこと。
+
+- `$test-gen`（`.agents/skills/test-gen/SKILL.md`）
+- `$edge-case-finder`（`.agents/skills/edge-case-finder/SKILL.md`）
+- `$e2e-scenario`（`.agents/skills/e2e-scenario/SKILL.md`）
+"""

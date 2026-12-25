@@ -1,6 +1,6 @@
 ---
 name: task-breakdown
-description: 大きなタスクをサブタスクに分解し、検証した上で Issue 化する（Markdown または gh コマンドとして出力）。「タスク分解して」「Issue に切って」「/task-breakdown」で使用。
+description: 大きなタスクをサブタスクに分解し、検証した上で Issue 化する（Markdown または gh コマンドとして出力）。「タスク分解して」「Issue に切って」「$task-breakdown」で使用。
 metadata:
   version: "1.0.0"
 ---
@@ -12,7 +12,7 @@ metadata:
 
 ## 使うタイミング
 - 新機能の着手前、見積もり、スプリント計画
-- `/task-breakdown <タスクの説明 or 要件ファイル>`
+- `$task-breakdown <タスクの説明 or 要件ファイル>`
 
 ## 手順
 1. 要件を読み、不明点（スコープ外、非機能要件、期限）があれば先にユーザーへ確認する。
@@ -22,8 +22,8 @@ metadata:
    - 依存関係は `depends_on` に ID で記述（スキーマ・型 → API → UI の順など）
 3. 補助スクリプトで検証し、エラーがあれば分解をやり直す。
    ```bash
-   node .Codex/skills/task-breakdown/scripts/task-breakdown.mjs tasks.json
-   node .Codex/skills/task-breakdown/scripts/task-breakdown.mjs tasks.json --format gh
+   node .agents/skills/task-breakdown/scripts/task-breakdown.mjs tasks.json
+   node .agents/skills/task-breakdown/scripts/task-breakdown.mjs tasks.json --format gh
    ```
 4. 出力（Markdown か `gh issue create` コマンド）をユーザーに提示する。**Issue の作成はユーザーの確認後**に行う。
 
@@ -56,4 +56,4 @@ metadata:
 
 | Version | Date | 内容 |
 |---|---|---|
-| 1.0.0 | 2026-12-18 | 初版（Codex-agents-python の task-breakdown 1.0.0 を移植） |
+| 1.0.0 | 2026-12-18 | 初版（claude-agents-python の task-breakdown 1.0.0 を移植） |

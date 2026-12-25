@@ -1,6 +1,5 @@
-# Claude Code（個人用の設定は共有しない）
-.claude/settings.local.json
-CLAUDE.local.md
+# Codex（一時的な個人用の上書きは共有しない）
+AGENTS.override.md
 
 # Node.js
 node_modules/

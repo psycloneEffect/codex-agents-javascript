@@ -1,6 +1,6 @@
 ---
 name: changelog-writer
-description: コミット履歴（Conventional Commits）から CHANGELOG を作成し、次のセマンティックバージョンを提案する。「CHANGELOG 作って」「リリースノート」「/changelog-writer」で使用。
+description: コミット履歴（Conventional Commits）から CHANGELOG を作成し、次のセマンティックバージョンを提案する。「CHANGELOG 作って」「リリースノート」「$changelog-writer」で使用。
 metadata:
   version: "1.0.0"
 ---
@@ -12,13 +12,13 @@ metadata:
 
 ## 使うタイミング
 - リリース作業、タグ付け前
-- `/changelog-writer [--from v1.2.0] [--to HEAD]`
+- `$changelog-writer [--from v1.2.0] [--to HEAD]`
 
 ## 手順
 1. Changesets / semantic-release / release-please を使っているか確認する（`.changeset/`、`.releaserc*`、`release-please-config.json`）。使っていればその流儀に従い、本スキルは文章の推敲だけに使う。
 2. 補助スクリプトを実行する。`--from` 省略時は最新タグ、タグがなければ `package.json` の `version` を基準にする。
    ```bash
-   node .Codex/skills/changelog-writer/scripts/changelog-writer.mjs
+   node .agents/skills/changelog-writer/scripts/changelog-writer.mjs
    ```
 3. 出力の「次バージョン案」を確認する。`BREAKING CHANGE` / `!` があれば MAJOR（0.x 系では MINOR）。
 4. 各項目を **利用者視点の文章** に書き換える（内部リファクタリングなど利用者に無関係な項目は除外を提案）。Node.js の対応版の引き上げ、`exports` の変更、型の変更は破壊的変更になりうる。
@@ -47,4 +47,4 @@ Keep a Changelog 準拠:
 
 | Version | Date | 内容 |
 |---|---|---|
-| 1.0.0 | 2026-12-18 | 初版（Codex-agents-python の changelog-writer 1.0.0 を移植。package.json の版を基準にできるようにした） |
+| 1.0.0 | 2026-12-18 | 初版（claude-agents-python の changelog-writer 1.0.0 を移植。package.json の版を基準にできるようにした） |

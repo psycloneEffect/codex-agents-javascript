@@ -1,6 +1,6 @@
 ---
 name: env-check
-description: 環境変数の設定漏れ、本番/開発の差分、コードで使っているのに未定義のキー、クライアントへの秘密情報の露出を検出する。「環境変数チェック」「/env-check」で使用。
+description: 環境変数の設定漏れ、本番/開発の差分、コードで使っているのに未定義のキー、クライアントへの秘密情報の露出を検出する。「環境変数チェック」「$env-check」で使用。
 metadata:
   version: "1.0.0"
 ---
@@ -12,12 +12,12 @@ metadata:
 
 ## 使うタイミング
 - デプロイ前（`deploy-checklist` から参照）、環境変数を追加・削除した PR
-- `/env-check [--env .env.production]`
+- `$env-check [--env .env.production]`
 
 ## 手順
 1. 補助スクリプトを実行する。`--env` 省略時は `.env*` を自動検出する。
    ```bash
-   node .Codex/skills/env-check/scripts/env-check.mjs
+   node .agents/skills/env-check/scripts/env-check.mjs
    ```
 2. 結果を分類する。
    - 未宣言の使用: `.env.example` へ追記を提案（説明コメント付き）
@@ -47,4 +47,4 @@ metadata:
 
 | Version | Date | 内容 |
 |---|---|---|
-| 1.0.0 | 2026-12-18 | 初版（Codex-agents-python の env-check 1.0.0 を移植。分割代入とクライアント公開の検査を追加） |
+| 1.0.0 | 2026-12-18 | 初版（claude-agents-python の env-check 1.0.0 を移植。分割代入とクライアント公開の検査を追加） |

@@ -1,8 +1,8 @@
-# claude-agents-javascript
+# codex-agents-javascript
 
-JavaScript / TypeScript個人開発向けの、Claude Code用サブエージェントとスキルの定義集です。実装・テスト・レビュー・ドキュメントといった役割を7体のサブエージェントに分担させ、人間はOrchestrator（指揮役）として判断だけに専念できるようにします。
+JavaScript / TypeScript個人開発向けの、OpenAI Codex用サブエージェントとスキルの定義集です。実装・テスト・レビュー・ドキュメントといった役割を7体のサブエージェントに分担させ、人間はOrchestrator（指揮役）として判断だけに専念できるようにします。
 
-[claude-agents-python](https://github.com/psycloneEffect/claude-agents-python) をJavaScript / TypeScript用に作り直したものです。役割ごとの設計意図や運用サイクルは [SETUP.md](./SETUP.md) を参照してください。このREADMEは導入手順に絞っています。
+Claude Code版の [claude-agents-javascript](https://github.com/psycloneEffect/claude-agents-javascript) をCodex用に作り直したものです。役割ごとの設計意図や運用サイクルは [SETUP.md](./SETUP.md) を参照してください。このREADMEは導入手順に絞っています。
 
 ---
 
@@ -10,12 +10,12 @@ JavaScript / TypeScript個人開発向けの、Claude Code用サブエージェ�
 
 | 項目 | 内容 |
 | --- | --- |
-| Claude Code | インストール済みであること（デスクトップアプリのCodeタブ、またはCLI） |
-| 認証 | Claude サブスクリプション、または `ANTHROPIC_API_KEY` |
+| Codex | CLI、IDE拡張、またはデスクトップアプリ。カスタムサブエージェントとスキルに対応した版 |
+| 認証 | ChatGPTアカウント、またはOpenAIのAPIキー |
 | Node.js | 22以上（スキルの補助スクリプトが使います。追加パッケージは不要） |
 | 対象プロジェクト | JavaScriptまたはTypeScript。`git` 管理下だとレビュー系が本領を発揮します |
 
-サブエージェントを並列で回すとトークン消費がまとまって増えます。常用するならサブスクリプション認証のほうがコストは読みやすくなります。
+サブエージェントはそれぞれが自分でモデルとツールを使うため、並列で回すとトークン消費がまとまって増えます。
 
 ---
 
@@ -23,67 +23,60 @@ JavaScript / TypeScript個人開発向けの、Claude Code用サブエージェ�
 
 ### 手順1. 定義ファイルを配置する
 
-対象プロジェクトの `.claude/` に、エージェントとスキルをコピーします。
+対象プロジェクトに、エージェント・スキル・コマンドルールをコピーします。
 
 ```bash
 cd /path/to/your-project
-mkdir -p .claude/agents .claude/skills
-cp /path/to/claude-agents-javascript/.claude/agents/*.md .claude/agents/
-cp -r /path/to/claude-agents-javascript/.claude/skills/. .claude/skills/
+mkdir -p .codex/agents .codex/rules .agents/skills
+cp /path/to/codex-agents-javascript/.codex/agents/*.toml .codex/agents/
+cp -r /path/to/codex-agents-javascript/.agents/skills/. .agents/skills/
+cp -n /path/to/codex-agents-javascript/.codex/rules/default.rules .codex/rules/default.rules
 ```
 
 `skills/_shared/` は全スキルの補助スクリプトが使う共通処理です。スキルを選んでコピーする場合も、必ず一緒に置いてください。
 
-権限設定もひな形があります。**既に `.claude/settings.json` がある場合は上書きせず、`permissions` の中身を手で足してください。**
-
-```bash
-cp -n /path/to/claude-agents-javascript/.claude/settings.json .claude/settings.json
-```
+既に `.codex/rules/default.rules` がある場合は上書きされないので、`prefix_rule` を手で足してください。
 
 <details>
-<summary>全プロジェクトで使う（個人用の <code>~/.claude</code> に置く）場合</summary>
+<summary>全プロジェクトで使う（個人用の <code>~/.codex</code> と <code>~/.agents</code> に置く）場合</summary>
 
-同名のファイルがある場合はプロジェクト側が優先されます。スキルの手順は、プロジェクトルートからの相対パス `node .claude/skills/...` で書かれているため、コピー後に置き換えが必要です。
+スキルの手順は、プロジェクトルートからの相対パス `node .agents/skills/...` で書かれているため、コピー後に置き換えが必要です。
 
 ```bash
-mkdir -p ~/.claude/agents ~/.claude/skills
-cp /path/to/claude-agents-javascript/.claude/agents/*.md ~/.claude/agents/
-cp -r /path/to/claude-agents-javascript/.claude/skills/. ~/.claude/skills/
-perl -pi -e 's#node \.claude/skills/#node ~/.claude/skills/#g' ~/.claude/skills/*/SKILL.md
+mkdir -p ~/.codex/agents ~/.agents/skills
+cp /path/to/codex-agents-javascript/.codex/agents/*.toml ~/.codex/agents/
+cp -r /path/to/codex-agents-javascript/.agents/skills/. ~/.agents/skills/
+perl -pi -e 's#node \.agents/skills/#node ~/.agents/skills/#g' ~/.agents/skills/*/SKILL.md ~/.codex/agents/*.toml
 ```
-
-確認なしで実行させたい場合は、`~/.claude/settings.json` の `permissions.allow` に `"Bash(node ~/.claude/skills/*)"` を加えます。
-
-claude-agents-pythonとはエージェント名・スキル名が同じです。両方を `~/.claude` に置くと、後からコピーした方で上書きされます。両方使うなら、プロジェクトごとに配置してください。
 
 </details>
 
-### 手順2. CLAUDE.md を置く
+### 手順2. AGENTS.md を置く
 
-プロジェクトルートに配置します。**このファイルは（組み込みの Explore と Plan を除く）全サブエージェントに読み込まれるため、共通規約はここに一元化します。** 既に `CLAUDE.md` がある場合は、必要な節だけ書き写してください。
+プロジェクトルートに配置します。**このファイルはメインのセッションにも全サブエージェントにも読み込まれるため、共通規約はここに一元化します。** 既に `AGENTS.md` がある場合は、必要な節だけ書き写してください。
 
 ```bash
-cp -n /path/to/claude-agents-javascript/CLAUDE.md.template ./CLAUDE.md
+cp -n /path/to/codex-agents-javascript/AGENTS.md.template ./AGENTS.md
 ```
 
 コピーしたら中身を自分の環境に合わせて編集してください（後述の「環境に合わせる」を参照）。
 
-### 手順3. Claude Code を再起動する
+### 手順3. プロジェクトを信頼済みにして、Codex を再起動する
 
-**`agents` や `skills` のディレクトリを新規に作った場合、再起動が必須です。** 起動時に存在しなかったディレクトリは監視対象に入らず、そのセッションでは認識されません。
+Codexは、信頼済みのプロジェクトでしか `.codex/` 以下のプロジェクト設定（設定ファイル、ルール、フック）を読み込みません。初回起動時の確認で信頼してください。スキルやエージェントが現れない場合は、Codexを再起動します。
 
 ### 手順4. 動作確認
 
 補助スクリプトが動くことを確かめます。
 
 ```bash
-node .claude/skills/dev-skills/scripts/skill-registry.mjs audit
+node .agents/skills/dev-skills/scripts/skill-registry.mjs audit
 ```
 
-次に、プロジェクトディレクトリで Claude Code を起動し、入力欄に `@` を打ちます。補完候補に `agent-librarian`、`agent-implementer` などが並べば認識されています。実際に1体呼んで確かめます。
+次に、プロジェクトディレクトリでCodexを起動し、入力欄に `$` を打ちます。補完候補に `code-review` などのスキルが並べば認識されています。エージェントは名前を指定して1体呼んで確かめます。
 
 ```
-@agent-test-runner テストを回して結果を教えて
+test-runner エージェントでテストを回して、結果を教えて
 ```
 
 ---
@@ -116,35 +109,39 @@ node .claude/skills/dev-skills/scripts/skill-registry.mjs audit
 
 スクリプト名を揃えておけば、中身のツールを替えてもエージェント側の変更は不要です。
 
-`.claude/` に入る補助スクリプトが自分のプロジェクトのLintや整形の対象にならないよう、ESLintの `ignores` と `.prettierignore` に `.claude/` を加えておきます。
+`.agents/` に入る補助スクリプトが自分のプロジェクトのLintや整形の対象にならないよう、ESLintの `ignores` と `.prettierignore` に `.agents/` を加えておきます。
 
-### 2. `CLAUDE.md`
+### 2. `AGENTS.md`
 
 Node.jsの下限、モジュール形式、JavaScriptかTypeScriptか、ディレクトリ構成を実態に合わせます。
 
 ### 3. npm以外のパッケージマネージャー
 
-pnpm / yarn / bunを使う場合は、`CLAUDE.md` のコマンドと `.claude/settings.json` の `npm ...` の規則を書き換えます。エージェントはロックファイルを見てコマンドを選びますが、権限の規則は自動では変わりません。
+pnpm / yarn / bunを使う場合は、`AGENTS.md` のコマンドと `.codex/rules/default.rules` の `npm` の規則を書き換えます。エージェントはロックファイルを見てコマンドを選びますが、ルールは自動では変わりません。
 
 ### 任意の調整
 
-- **`.claude/skills/code-review/checklist.md`** — §4と§5にチーム固有の規約を書き足す。レビューの質に最も効きます
-- **`.claude/skills/deploy-checklist/incidents.md`** — 過去の障害を書いておくと、デプロイ前の確認項目に入る（書式は同スキルの `SKILL.md`）
-- **各エージェントの `model:`** — コストを抑えたい場合は下げる（次項）
+- **`.agents/skills/code-review/checklist.md`** — §4と§5にチーム固有の規約を書き足す。レビューの質に最も効きます
+- **`.agents/skills/deploy-checklist/incidents.md`** — 過去の障害を書いておくと、デプロイ前の確認項目に入る（書式は同スキルの `SKILL.md`）
+- **各エージェントの `model_reasoning_effort`** — コストを抑えたい場合は下げる（次項）
 
 ---
 
 ## 同梱の権限設定
 
-`.claude/settings.json` の内容です。
+Codexでは、ファイルの書き込みとネットワークはサンドボックス（`sandbox_mode`）で、サンドボックスの外で実行するコマンドは `.codex/rules/default.rules` で制御します。
 
 | 扱い | 対象 |
 | --- | --- |
-| 確認なしで実行 | テスト、Lint、整形、型チェックのnpmスクリプト、スキルの補助スクリプト |
-| 毎回確認 | パッケージの追加・削除・更新、`npx` |
-| 禁止 | `.env` などの実ファイルの読み取り、グローバルインストール、`npm publish` |
+| 毎回確認（`prompt`） | パッケージの追加・削除・更新、`npx` |
+| 禁止（`forbidden`） | `npm publish`、グローバルインストール |
 
-`"Bash(node:*)"` を `ask` に加えないでください。`ask` は `allow` より先に評価されるため、スキルの実行が毎回確認になります。
+サンドボックスは `workspace-write`、承認は `on-request` を想定しています。ユーザー設定（`~/.codex/config.toml`）か起動時のオプションで指定してください。
+
+**Claude Code版との違い:**
+
+- `.env` の読み取りを禁止する設定は同梱していません。Codexにはファイル単位で読み取りを禁じる仕組み（権限プロファイルの `filesystem` に `"deny"` を指定する方法）がありますが、ユーザー設定側で行うものなので、必要なら [設定リファレンス](https://developers.openai.com/codex/config-reference) を見て追加してください。同梱の `AGENTS.md` でも `.env` の扱いを禁止事項にしています
+- ルール機能はCodex側で実験的な扱いです。仕様が変わったら公式ドキュメントに合わせてください
 
 `env-check` スキルは `.env` を読みますが、スクリプトが出力するのはキー名だけで、値は出しません。
 
@@ -152,27 +149,20 @@ pnpm / yarn / bunを使う場合は、`CLAUDE.md` のコマンドと `.claude/se
 
 ## モデルとコストの設定
 
-| エージェント | モデル | effort | 理由 |
-| --- | --- | --- | --- |
-| `debugger` / `reviewer` | sonnet | high | 判断の質が成果を左右する |
-| `implementer` / `test-author` / `librarian` | sonnet | medium | 手順が明確 |
-| `documenter` | sonnet | low | コードから事実を書き写す |
-| `test-runner` | haiku | 既定 | 出力を要約するだけ |
+| エージェント | reasoning effort | 理由 |
+| --- | --- | --- |
+| `debugger` / `reviewer` | high | 判断の質が成果を左右する |
+| `implementer` / `test-author` / `librarian` | medium | 手順が明確 |
+| `documenter` | low | コードから事実を書き写す |
+| `test-runner` | 既定 | 出力を要約するだけ |
 
-`debugger` と `reviewer` の質を上げたい場合は、その2つの `model:` を `opus` に変えます。
+モデルは指定していないので、メインのセッションと同じものを使います。エージェントごとに変えたい場合は、各TOMLに `model = "..."` を足します。サブエージェントのモデルを一括で変えたい場合は、`config.toml` に置きます。
 
-一括で変えたい場合は `~/.claude/settings.json` に置きます。
-
-```json
-{
-  "env": {
-    "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet",
-    "CLAUDE_CODE_SUBAGENT_MODEL_FORCE": "1"
-  }
-}
+```toml
+[agents]
+default_subagent_model = "<モデル名>"
+default_subagent_reasoning_effort = "medium"
 ```
-
-`FORCE` を立てると各定義の `model:` 指定は無視され、すべて上書きされます。定義側の指定を活かしたい場合は `FORCE` を外してください。
 
 ---
 
@@ -180,11 +170,11 @@ pnpm / yarn / bunを使う場合は、`CLAUDE.md` のコマンドと `.claude/se
 
 ### エージェント
 
-`@` で明示的に指名するのがOrchestratorの基本動作です。エージェント名を自然言語で言うだけだと、委譲するかどうかはClaudeの判断に委ねられ、指揮権が曖昧になります。
+**Codexは、頼まれたときしかサブエージェントを使いません。** エージェント名を明示して頼むのがOrchestratorの基本動作です。
 
 ```
-@agent-implementer 承認した方針で実装して
-@agent-reviewer 今回の変更をレビューして
+implementer エージェントで、承認した方針どおりに実装して
+reviewer エージェントで、今回の変更をレビューして
 ```
 
 独立した作業は並列化できます。
@@ -193,15 +183,15 @@ pnpm / yarn / bunを使う場合は、`CLAUDE.md` のコマンドと `.claude/se
 認証・DB・API の3モジュールを、それぞれ別のサブエージェントで並列に調査して
 ```
 
-一連の流れは [SETUP.md](./SETUP.md) の「1サイクルの回し方」にまとめてあります。
+CLIでは `/subagents` で、動いているサブエージェントのスレッドを切り替えられます。一連の流れは [SETUP.md](./SETUP.md) の「1サイクルの回し方」にまとめてあります。
 
 ### スキル
 
-`/スキル名` で直接呼べます。迷ったら `/dev-skills` に頼むと、合うスキルを選ぶか、複数を順に実行します。
+`$スキル名` で直接呼べます（CLIでは `/skills` から選ぶこともできます）。迷ったら `$dev-skills` に頼むと、合うスキルを選ぶか、複数を順に実行します。
 
 ```
-/code-review src/cart.js
-/dev-skills PR 出す前に一通りチェックして
+$code-review src/cart.js
+$dev-skills PR 出す前に一通りチェックして
 ```
 
 | 分類 | スキル |
@@ -217,53 +207,66 @@ pnpm / yarn / bunを使う場合は、`CLAUDE.md` のコマンドと `.claude/se
 補助スクリプトは単体でも動きます。`--help` で使い方が出ます。
 
 ```bash
-node .claude/skills/code-review/scripts/review.mjs src
+node .agents/skills/code-review/scripts/review.mjs src
 ```
 
-コードの解析は依存なしの軽量スキャナで行っており、完全な構文解析ではありません。誤検知と見逃しがある前提で、最終判断はClaudeがコードを読んで行います。
+コードの解析は依存なしの軽量スキャナで行っており、完全な構文解析ではありません。誤検知と見逃しがある前提で、最終判断はCodexがコードを読んで行います。
+
+---
+
+## Claude Code と併用する
+
+規約は `AGENTS.md` を正本にし、Claude Code用の `CLAUDE.md` からは取り込むだけにすると、1か所の修正で両方に効きます。
+
+```markdown
+<!-- CLAUDE.md -->
+@AGENTS.md
+```
+
+同じ作業ツリーを両方に同時に書き換えさせると変更が衝突します。git worktreeで作業場所を分けるか、実装とレビューのように役割で分けてください。
 
 ---
 
 ## トラブルシューティング
 
-**エージェントが `@` 補完に出てこない**
-`agents` ディレクトリを新規作成した直後です。Claude Code を再起動してください。ファイルの配置先と、フロントマターの `---` が正しく閉じているかも確認します。
+**スキルが `$` 補完に出てこない**
+`.agents/skills/<スキル名>/SKILL.md` に置かれているか、フロントマターの `name` と `description` があるかを確認し、Codexを再起動してください。
+
+**エージェントが呼ばれない**
+Codexは名前を指定して頼まれたときだけサブエージェントを使います。依頼文にエージェント名（`reviewer` など）を入れてください。名前はTOMLの `name` で決まり、ファイル名ではありません。
+
+**`.codex/` の設定やルールが効かない**
+プロジェクトが信頼済みになっていません。信頼していないプロジェクトでは、`.codex/` 以下のプロジェクト設定は読み込まれません。
 
 **スキルが `Cannot find module` で失敗する**
-`Cannot find module '.../_shared/cli.mjs'` なら、`skills/_shared/` がコピーされていません。スクリプト自体が見つからない場合は、プロジェクトルート以外で起動しているか、`~/.claude` に置いたのにパスを置き換えていません。
-
-**スキルの実行が毎回確認になる**
-`.claude/settings.json` の `allow` に `Bash(node .claude/skills/*)` があるか、`ask` に `node` 全体の規則がないかを確認してください。
-
-**意図したエージェントに委譲されない**
-`description` が委譲判断の材料です。「いつ使うか」を具体的に書き、積極的に使ってほしいものには「〜のときに積極的に使う」といった表現を入れます。確実に指名したい場合は `@` を使ってください。
+`Cannot find module '.../_shared/cli.mjs'` なら、`skills/_shared/` がコピーされていません。スクリプト自体が見つからない場合は、プロジェクトルート以外で起動しているか、`~/.agents` に置いたのにパスを置き換えていません。
 
 **テスト実行が終わらない**
 `scripts.test` が監視モードになっています。Vitestなら `vitest run`、Jestなら `--watch` なしにしてください。
 
 **サブエージェントが禁止したはずのファイルを触った**
-「テストを触らない」といった指示はプロンプトによる約束であり、100%の保証ではありません。確実に止めたい場合は [SETUP.md](./SETUP.md) の「制約を機械的に強制したい場合」を参照してください。まずはフックなしで運用し、実際に越境が起きた役割にだけ足すのが現実的です。
+「テストを触らない」「ファイルを変更しない」といった指示はプロンプトによる約束であり、100%の保証ではありません。Codexのカスタムエージェントは、親のサンドボックス設定を上書きできないためです。確実に止めたい場合は [SETUP.md](./SETUP.md) の「制約を機械的に強制したい場合」を参照してください。
 
-**トークン消費が想定より多い**
-サブエージェントの報告はメインの会話に返るため、詳細な報告を返すエージェントを大量に並列実行すると、節約したはずの文脈を結局消費します。並列は独立した調査に限り、同時実行は数体に抑えてください。
+**AGENTS.md の後半が無視される**
+既定では32 KiBを超えた分は読み込まれません。短くするか、`config.toml` の `project_doc_max_bytes` を上げてください。
 
 **サブエージェントが前提を知らない**
-サブエージェントは会話履歴を引き継がず、まっさらな文脈から始まります。必要な前提は依頼文に明示するか、恒久的なものは `CLAUDE.md` に書いてください。
+サブエージェントはまっさらな文脈から始まります。必要な前提は依頼文に明示するか、恒久的なものは `AGENTS.md` に書いてください。
 
 ---
 
 ## 知見を蓄積させる
 
-`reviewer` と `librarian` には `memory: project` を設定してあります。`.claude/agent-memory/<エージェント名>/` に知見が溜まり、会話をまたいで参照されます。gitにコミットすれば、マシンを変えても引き継がれます。
+`reviewer` と `librarian` は、調べて分かったことを `docs/agent-notes/<エージェント名>.md` に追記し、次の作業の最初に読み返します。gitにコミットすれば、マシンを変えても引き継がれます。
 
 ```bash
-git add .claude/agent-memory
+git add docs/agent-notes
 ```
 
 作業の区切りで明示的に促すと定着が早くなります。
 
 ```
-@agent-reviewer 今回分かったプロジェクト固有のパターンをメモリに残して
+reviewer エージェントで、今回分かったプロジェクト固有のパターンをノートに残して
 ```
 
 ---
@@ -273,33 +276,35 @@ git add .claude/agent-memory
 プロジェクトに置いた場合の例です。自分で追加したエージェントやスキルは残ります。
 
 ```bash
-rm .claude/agents/{librarian,implementer,test-author,test-runner,debugger,reviewer,documenter}.md
-rm -r .claude/skills/{_shared,dev-skills,code-review,security-check,perf-review,naming-review,test-gen,edge-case-finder,e2e-scenario,doc-gen,readme-update,changelog-writer,api-doc,refactor,type-strengthen,sql-optimize,deploy-checklist,rollback-guide,env-check,commit-msg,pr-description,task-breakdown}
+rm .codex/agents/{librarian,implementer,test-author,test-runner,debugger,reviewer,documenter}.toml
+rm -r .agents/skills/{_shared,dev-skills,code-review,security-check,perf-review,naming-review,test-gen,edge-case-finder,e2e-scenario,doc-gen,readme-update,changelog-writer,api-doc,refactor,type-strengthen,sql-optimize,deploy-checklist,rollback-guide,env-check,commit-msg,pr-description,task-breakdown}
 ```
 
-`checklist.md` や `incidents.md` に書き足した内容も消えます。`.claude/settings.json`、`CLAUDE.md`、`.claude/agent-memory/` は必要に応じて別途削除してください。
+`checklist.md` や `incidents.md` に書き足した内容も消えます。`.codex/rules/default.rules`、`AGENTS.md`、`docs/agent-notes/` は必要に応じて別途削除してください。
 
 ---
 
 ## ファイル構成
 
 ```
-claude-agents-javascript/
+codex-agents-javascript/
 ├── README.md              このファイル（導入手順）
 ├── SETUP.md               設計意図と運用サイクル
-├── CLAUDE.md.template     プロジェクト規約のひな形
+├── AGENTS.md.template     プロジェクト規約のひな形
 ├── package.json           このリポジトリ自体のテスト用（コピー不要）
 ├── test/                  補助スクリプトのテスト（コピー不要）
-└── .claude/
-    ├── settings.json      権限設定のひな形
-    ├── agents/
-    │   ├── librarian.md       ライブラリ選定・API調査（コードは書かない）
-    │   ├── implementer.md     実装（テストは触らない）
-    │   ├── test-author.md     テスト作成（実装は触らない）
-    │   ├── test-runner.md     テスト実行と要約（読み取り専用）
-    │   ├── debugger.md        原因究明と最小修正
-    │   ├── reviewer.md        コードレビュー（読み取り専用）
-    │   └── documenter.md      JSDoc / README / CHANGELOG
+├── .codex/
+│   ├── rules/
+│   │   └── default.rules  コマンド実行ルールのひな形
+│   └── agents/
+│       ├── librarian.toml     ライブラリ選定・API調査（コードは書かない）
+│       ├── implementer.toml   実装（テストは触らない）
+│       ├── test-author.toml   テスト作成（実装は触らない）
+│       ├── test-runner.toml   テスト実行と要約（ファイルは変更しない）
+│       ├── debugger.toml      原因究明と最小修正
+│       ├── reviewer.toml      コードレビュー（ファイルは変更しない）
+│       └── documenter.toml    JSDoc / README / CHANGELOG
+└── .agents/
     └── skills/
         ├── _shared/           補助スクリプトの共通処理
         └── <スキル名>/        SKILL.md と scripts/（21個）

@@ -1,6 +1,6 @@
 ---
 name: security-check
-description: OWASP Top 10 の観点で JavaScript / TypeScript のセキュリティリスクを洗い出す。「脆弱性チェック」「セキュリティレビュー」「/security-check」で使用。
+description: OWASP Top 10 の観点で JavaScript / TypeScript のセキュリティリスクを洗い出す。「脆弱性チェック」「セキュリティレビュー」「$security-check」で使用。
 metadata:
   version: "1.0.0"
 ---
@@ -12,12 +12,12 @@ OWASP Top 10 のカテゴリに沿って、インジェクション・XSS・プ�
 
 ## 使うタイミング
 - リリース前のセキュリティ確認、外部入力を扱うコードの変更時
-- `/security-check [パス]`
+- `$security-check [パス]`
 
 ## 手順
 1. 補助スクリプトを実行する（JS / TS / JSX / TSX / Vue / Svelte / Astro が対象）。
    ```bash
-   node .Codex/skills/security-check/scripts/security-check.mjs <パス ...>
+   node .agents/skills/security-check/scripts/security-check.mjs <パス ...>
    ```
 2. 各所見について、実際に悪用可能か（入力が外部由来か、サニタイズ済みか）をデータフローを追って判定し、誤検知を除外する。
 3. スクリプトで検出できない以下を確認する。
@@ -58,4 +58,4 @@ OWASP Top 10 のカテゴリに沿って、インジェクション・XSS・プ�
 
 | Version | Date | 内容 |
 |---|---|---|
-| 1.0.0 | 2026-12-18 | 初版（Codex-agents-python の security-check 1.0.0 を JS/TS 用に移植） |
+| 1.0.0 | 2026-12-18 | 初版（claude-agents-python の security-check 1.0.0 を JS/TS 用に移植） |

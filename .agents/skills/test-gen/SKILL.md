@@ -1,6 +1,6 @@
 ---
 name: test-gen
-description: JavaScript / TypeScript の関数・クラスに対するユニットテスト（Vitest / Jest / node:test）を生成する。「テストを書いて」「ユニットテスト生成」「/test-gen」で使用。
+description: JavaScript / TypeScript の関数・クラスに対するユニットテスト（Vitest / Jest / node:test）を生成する。「テストを書いて」「ユニットテスト生成」「$test-gen」で使用。
 metadata:
   version: "1.0.0"
 ---
@@ -12,14 +12,14 @@ metadata:
 
 ## 使うタイミング
 - 新規関数・クラスのテスト作成、テストのないレガシーコードへの追加
-- `/test-gen <ファイル> [--framework vitest|jest|node]`
+- `$test-gen <ファイル> [--framework vitest|jest|node]`
 
 ## 手順
 1. プロジェクトのテストフレームワークと配置規約を確認する（`package.json`、`vitest.config.*`、既存のテストが `src/` の隣か `tests/` か）。
 2. 補助スクリプトで骨組みを生成する。フレームワークは `package.json` から自動判定する。`tests/` に置く場合は `--import-path` で import 先を指定する。
    ```bash
-   node .Codex/skills/test-gen/scripts/test-gen.mjs src/cart.js
-   node .Codex/skills/test-gen/scripts/test-gen.mjs src/cart.js --import-path '../src/cart.js'
+   node .agents/skills/test-gen/scripts/test-gen.mjs src/cart.js
+   node .agents/skills/test-gen/scripts/test-gen.mjs src/cart.js --import-path '../src/cart.js'
    ```
 3. 各テストを実装する。最低限の構成:
    - 正常系 1 件以上 / 境界値（`edge-case-finder` を併用）/ 異常系（例外・reject）
@@ -45,4 +45,4 @@ metadata:
 
 | Version | Date | 内容 |
 |---|---|---|
-| 1.0.0 | 2026-12-18 | 初版（Codex-agents-python の test-gen 1.0.0 を Vitest / Jest / node:test 用に移植） |
+| 1.0.0 | 2026-12-18 | 初版（claude-agents-python の test-gen 1.0.0 を Vitest / Jest / node:test 用に移植） |

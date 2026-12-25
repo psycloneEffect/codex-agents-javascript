@@ -1,6 +1,6 @@
 ---
 name: rollback-guide
-description: 障害発生時のロールバック手順（ランブック）を生成する。「ロールバック手順」「切り戻し」「/rollback-guide」で使用。
+description: 障害発生時のロールバック手順（ランブック）を生成する。「ロールバック手順」「切り戻し」「$rollback-guide」で使用。
 metadata:
   version: "1.0.0"
 ---
@@ -12,12 +12,12 @@ metadata:
 
 ## 使うタイミング
 - リリース前のランブック準備（推奨）、障害発生中の手順確認
-- `/rollback-guide [--to <戻し先バージョン>]`
+- `$rollback-guide [--to <戻し先バージョン>]`
 
 ## 手順
 1. 補助スクリプトでランブックの骨組みを生成する。
    ```bash
-   node .Codex/skills/rollback-guide/scripts/rollback-guide.mjs --to v1.2.3
+   node .agents/skills/rollback-guide/scripts/rollback-guide.mjs --to v1.2.3
    ```
 2. プレースホルダ（`<namespace>` `<deployment-url>` など）を、リポジトリのマニフェストや CI 設定から埋める。不明なものは推測せず残す。
 3. コマンドの書式は、プロジェクトで使っている CLI の版のヘルプで確認する。
@@ -46,4 +46,4 @@ metadata:
 
 | Version | Date | 内容 |
 |---|---|---|
-| 1.0.0 | 2026-12-18 | 初版（Codex-agents-python の rollback-guide 1.0.0 を JS/TS のデプロイ先・ORM 用に移植） |
+| 1.0.0 | 2026-12-18 | 初版（claude-agents-python の rollback-guide 1.0.0 を JS/TS のデプロイ先・ORM 用に移植） |

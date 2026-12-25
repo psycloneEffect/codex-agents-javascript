@@ -1,6 +1,6 @@
 ---
 name: api-doc
-description: Express / Fastify / Hono / NestJS / Next.js などのルーティング定義からエンドポイントを抽出し OpenAPI 仕様書のドラフトを生成する。「API 仕様書を作って」「OpenAPI 生成」「/api-doc」で使用。
+description: Express / Fastify / Hono / NestJS / Next.js などのルーティング定義からエンドポイントを抽出し OpenAPI 仕様書のドラフトを生成する。「API 仕様書を作って」「OpenAPI 生成」「$api-doc」で使用。
 metadata:
   version: "1.0.0"
 ---
@@ -12,7 +12,7 @@ metadata:
 
 ## 使うタイミング
 - API 仕様書がない既存サービスの文書化、フロントエンドとの I/F 合意
-- `/api-doc [パス] [--title "Service API"]`
+- `$api-doc [パス] [--title "Service API"]`
 
 ## 対応フレームワーク
 | フレームワーク | 読み取る書き方 |
@@ -27,7 +27,7 @@ metadata:
 1. フレームワークが OpenAPI を自動生成できる場合（`@nestjs/swagger`、`@fastify/swagger`、`@hono/zod-openapi`、tsoa 等）はそれを優先し、本スキルは補完に使う。
 2. 補助スクリプトでドラフトを得る。抽出数と、未反映のルーター接頭辞は標準エラーに出る。
    ```bash
-   node .Codex/skills/api-doc/scripts/api-doc.mjs src --title "Service API" > openapi.json
+   node .agents/skills/api-doc/scripts/api-doc.mjs src --title "Service API" > openapi.json
    ```
 3. 標準エラーに「別ファイルのルーターに付く接頭辞」が出たら、該当するパスに手動で付与する。
 4. 各オペレーションについてハンドラを読み、以下を補完する。
@@ -51,4 +51,4 @@ metadata:
 
 | Version | Date | 内容 |
 |---|---|---|
-| 1.0.0 | 2026-12-18 | 初版（Codex-agents-python の api-doc 1.0.0 を JS/TS のフレームワーク用に移植） |
+| 1.0.0 | 2026-12-18 | 初版（claude-agents-python の api-doc 1.0.0 を JS/TS のフレームワーク用に移植） |

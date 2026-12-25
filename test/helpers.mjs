@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const skillsRoot = fileURLToPath(new URL('../.claude/skills/', import.meta.url));
+const skillsRoot = fileURLToPath(new URL('../.agents/skills/', import.meta.url));
 
 /** 補助スクリプトを実行する。script は 'code-review/review' の形。 */
 export function runSkill(script, args = [], cwd = undefined) {
@@ -15,7 +15,7 @@ export function runSkill(script, args = [], cwd = undefined) {
 
 /** files（パス → 内容）を持つ一時ディレクトリを作り、テスト終了時に消す。 */
 export function project(t, files) {
-  const root = mkdtempSync(join(tmpdir(), 'claude-agents-javascript-'));
+  const root = mkdtempSync(join(tmpdir(), 'codex-agents-javascript-'));
   t.after(() => rmSync(root, { recursive: true, force: true, maxRetries: 3 }));
   addFiles(root, files);
   return root;

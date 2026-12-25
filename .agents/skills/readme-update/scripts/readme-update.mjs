@@ -76,7 +76,7 @@ runCli(
     });
     console.log(rows.length > 0
       ? table(['影響', '変更ファイル', 'README の該当セクション'], rows)
-      : 'README に影響しそうな変更は検出されませんでした（コード本体の機能追加は Claude が別途判断）。');
+      : 'README に影響しそうな変更は検出されませんでした（コード本体の機能追加は Codex が別途判断）。');
     const missing = missingScripts(text, path.join(repo, 'package.json'));
     if (missing.length > 0) console.log(`\nREADME にあるが package.json にない npm スクリプト: ${missing.map((name) => `\`${name}\``).join(', ')}`);
   },

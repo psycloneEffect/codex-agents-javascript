@@ -1,6 +1,6 @@
 ---
 name: sql-optimize
-description: スロークエリの改善提案とインデックス設計レビューを行う。JS/TS に埋め込まれた SQL も対象。「SQL を速くして」「インデックス見て」「/sql-optimize」で使用。
+description: スロークエリの改善提案とインデックス設計レビューを行う。JS/TS に埋め込まれた SQL も対象。「SQL を速くして」「インデックス見て」「$sql-optimize」で使用。
 metadata:
   version: "1.0.0"
 ---
@@ -12,14 +12,14 @@ SQL ファイル・スロークエリログ・JS/TS 内の SQL 文字列から�
 
 ## 使うタイミング
 - スロークエリの改善、新規テーブル・クエリのインデックス設計レビュー
-- `/sql-optimize <.sql / ログ / JS・TS のパス> [--dialect postgres|mysql]`
+- `$sql-optimize <.sql / ログ / JS・TS のパス> [--dialect postgres|mysql]`
 
 ## 手順
 1. 対象クエリと、可能なら以下をユーザーから取得する: DDL（既存インデックス）、テーブル行数、`EXPLAIN ANALYZE` の結果。
 2. 補助スクリプトでアンチパターンとインデックス候補を得る。
    ```bash
-   node .Codex/skills/sql-optimize/scripts/sql-optimize.mjs queries.sql
-   node .Codex/skills/sql-optimize/scripts/sql-optimize.mjs src/repositories --dialect mysql
+   node .agents/skills/sql-optimize/scripts/sql-optimize.mjs queries.sql
+   node .agents/skills/sql-optimize/scripts/sql-optimize.mjs src/repositories --dialect mysql
    ```
 3. ORM が組み立てる SQL はソースに現れない。実際の SQL をログに出してから渡す。
    - Prisma: `new PrismaClient({ log: ['query'] })`
@@ -56,4 +56,4 @@ SQL ファイル・スロークエリログ・JS/TS 内の SQL 文字列から�
 
 | Version | Date | 内容 |
 |---|---|---|
-| 1.0.0 | 2026-12-18 | 初版（Codex-agents-python の sql-optimize 1.0.0 を移植。JS/TS 内の SQL 抽出に対応） |
+| 1.0.0 | 2026-12-18 | 初版（claude-agents-python の sql-optimize 1.0.0 を移植。JS/TS 内の SQL 抽出に対応） |

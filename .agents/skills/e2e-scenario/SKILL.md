@@ -1,6 +1,6 @@
 ---
 name: e2e-scenario
-description: ユーザーストーリーと受け入れ条件から E2E テストシナリオ（Gherkin / Playwright）を作成する。「E2E シナリオ作って」「/e2e-scenario」で使用。
+description: ユーザーストーリーと受け入れ条件から E2E テストシナリオ（Gherkin / Playwright）を作成する。「E2E シナリオ作って」「$e2e-scenario」で使用。
 metadata:
   version: "1.0.0"
 ---
@@ -12,7 +12,7 @@ metadata:
 
 ## 使うタイミング
 - 新機能の受け入れテスト設計、Playwright / Cypress 実装前のシナリオ整理
-- `/e2e-scenario <ストーリーファイル or 本文>`
+- `$e2e-scenario <ストーリーファイル or 本文>`
 
 ## 手順
 1. ストーリーを以下の形式のテキストに整える（不足があればユーザーに確認）。
@@ -23,8 +23,8 @@ metadata:
    ```
 2. 補助スクリプトで骨組みを得る。`-` を渡すと標準入力から読む。
    ```bash
-   node .Codex/skills/e2e-scenario/scripts/e2e-scenario.mjs story.txt
-   node .Codex/skills/e2e-scenario/scripts/e2e-scenario.mjs story.txt --format playwright
+   node .agents/skills/e2e-scenario/scripts/e2e-scenario.mjs story.txt
+   node .agents/skills/e2e-scenario/scripts/e2e-scenario.mjs story.txt --format playwright
    ```
 3. 各ステップを具体化する（URL、操作対象の要素、テストデータ、期待表示）。
 4. Playwright の実装では次を守る。
@@ -47,4 +47,4 @@ metadata:
 
 | Version | Date | 内容 |
 |---|---|---|
-| 1.0.0 | 2026-12-18 | 初版（Codex-agents-python の e2e-scenario 1.0.0 を移植。Playwright 出力を追加） |
+| 1.0.0 | 2026-12-18 | 初版（claude-agents-python の e2e-scenario 1.0.0 を移植。Playwright 出力を追加） |

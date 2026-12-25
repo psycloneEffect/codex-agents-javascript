@@ -1,6 +1,6 @@
 ---
 name: naming-review
-description: JavaScript / TypeScript の命名規則（camelCase / PascalCase / UPPER_SNAKE_CASE）の統一をチェックする。「命名チェック」「/naming-review」で使用。
+description: JavaScript / TypeScript の命名規則（camelCase / PascalCase / UPPER_SNAKE_CASE）の統一をチェックする。「命名チェック」「$naming-review」で使用。
 metadata:
   version: "1.0.0"
 ---
@@ -12,13 +12,13 @@ metadata:
 
 ## 使うタイミング
 - 命名の揺れが気になるとき、新メンバーのコードレビュー
-- `/naming-review [パス]`
+- `$naming-review [パス]`
 
 ## 手順
 1. プロジェクト固有の規約（ESLint の `camelcase` / `@typescript-eslint/naming-convention`、`AGENTS.md`）があれば読み、そちらを優先する。
 2. 補助スクリプトを実行する。
    ```bash
-   node .Codex/skills/naming-review/scripts/naming-review.mjs <パス ...>
+   node .agents/skills/naming-review/scripts/naming-review.mjs <パス ...>
    ```
 3. 追加で確認する: 曖昧名、略語の揺れ（`usr`/`user`）、真偽値の接頭辞（`is`/`has`）、イベントハンドラ（`onX` は props、`handleX` は実装）、フック（`use` で始まる）、単数・複数の不一致、ファイル名の規則の混在。
 4. リネーム案は影響範囲（参照箇所数）とともに提示する。公開 API のリネームは破壊的変更である旨を明記。
@@ -53,4 +53,4 @@ metadata:
 
 | Version | Date | 内容 |
 |---|---|---|
-| 1.0.0 | 2026-12-18 | 初版（Codex-agents-python の naming-review 1.0.0 を移植。コンポーネントと型の規約を追加） |
+| 1.0.0 | 2026-12-18 | 初版（claude-agents-python の naming-review 1.0.0 を移植。コンポーネントと型の規約を追加） |
