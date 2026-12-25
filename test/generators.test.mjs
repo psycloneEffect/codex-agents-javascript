@@ -19,7 +19,7 @@ export { inner as outer };
 `;
 
 describe('test-gen', () => {
-  it('package.json からフレームワークを選び、公開名で import する', (t) => {
+  it('picks the framework from package.json and imports by public name', (t) => {
     const cwd = project(t, { 'package.json': { devDependencies: { jest: '^30.0.0' } }, 'cart.js': CART });
     const { stdout, status } = runSkill('test-gen/test-gen', ['cart.js'], cwd);
     assert.equal(status, 0);
@@ -28,11 +28,11 @@ describe('test-gen', () => {
     assert.match(stdout, /toThrow\(RangeError\)/);
   });
 
-  it('未記入の骨組みは、成功扱いにならない', (t) => {
+  it('does not let an unfilled skeleton pass', (t) => {
     const cwd = project(t, { 'package.json': { type: 'module' }, 'cart.js': CART });
     const { stdout } = runSkill('test-gen/test-gen', ['cart.js', '--framework', 'node'], cwd);
     writeFileSync(join(cwd, 'cart.test.js'), stdout);
-    // 親の node --test の報告形式を引き継がせない。
+    // Keep the child from inheriting the reporting format of the parent node --test.
     const { NODE_TEST_CONTEXT: _, ...env } = process.env;
     const run = spawnSync(process.execPath, ['--test', 'cart.test.js'], { cwd, env, encoding: 'utf8' });
     assert.notEqual(run.status, 0);
@@ -42,7 +42,7 @@ describe('test-gen', () => {
 });
 
 describe('edge-case-finder', () => {
-  it('引数の型に応じた境界値を出す', (t) => {
+  it('lists boundary values that match the parameter types', (t) => {
     const cwd = project(t, { 'cart.js': CART });
     const { stdout } = runSkill('edge-case-finder/edge-case-finder', ['cart.js', 'discount'], cwd);
     assert.match(stdout, /NaN/);
@@ -51,7 +51,7 @@ describe('edge-case-finder', () => {
 });
 
 describe('doc-gen', () => {
-  it('JSDoc のない公開関数だけを対象にする', (t) => {
+  it('covers only public functions without JSDoc', (t) => {
     const cwd = project(t, { 'a.js': `${CART}export const add = (a, b = 1) => a + b;\n` });
     const { stdout } = runSkill('doc-gen/doc-gen', ['.'], cwd);
     assert.match(stdout, /`add`/);
@@ -60,7 +60,7 @@ describe('doc-gen', () => {
 });
 
 describe('api-doc', () => {
-  it('Express のパスと接頭辞を OpenAPI に変換する', (t) => {
+  it('converts Express paths and prefixes to OpenAPI', (t) => {
     const cwd = project(t, {
       'server.js': "import express from 'express';\nconst app = express();\nconst router = express.Router();\nrouter.get('/users/:id', show);\napp.use('/api', router);\n",
     });
@@ -72,16 +72,16 @@ describe('api-doc', () => {
 });
 
 describe('task-breakdown', () => {
-  const leaf = (id, extra = {}) => ({ id, title: id, estimate_h: 4, acceptance: ['動く'], ...extra });
+  const leaf = (id, extra = {}) => ({ id, title: id, estimate_h: 4, acceptance: ['It works'], ...extra });
 
-  it('依存順に並べる', (t) => {
+  it('sorts tasks by dependency', (t) => {
     const cwd = project(t, { 'tasks.json': { id: 'E', title: 'E', children: [leaf('T2', { depends_on: ['T1'] }), leaf('T1')] } });
     const { stdout, status } = runSkill('task-breakdown/task-breakdown', ['tasks.json'], cwd);
     assert.equal(status, 0);
     assert.match(stdout, /T1 → T2/);
   });
 
-  it('循環した依存を終了コード 1 で拒む', (t) => {
+  it('rejects circular dependencies with exit code 1', (t) => {
     const cwd = project(t, {
       'tasks.json': { id: 'E', title: 'E', children: [leaf('T1', { depends_on: ['T2'] }), leaf('T2', { depends_on: ['T1'] })] },
     });

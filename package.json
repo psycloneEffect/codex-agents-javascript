@@ -1,7 +1,7 @@
 {
   "name": "codex-agents-javascript",
   "version": "1.0.0",
-  "description": "JavaScript / TypeScript 個人開発向けの Codex サブエージェントとスキル",
+  "description": "Codex subagents and skills for solo JavaScript / TypeScript development",
   "private": true,
   "license": "MIT",
   "type": "module",

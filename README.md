@@ -185,7 +185,7 @@ Independent work can run in parallel:
 Investigate the auth, database and API modules in parallel, one subagent each.
 ```
 
-In the CLI, `/subagents` switches between running subagent threads. The full cycle is described under "1サイクルの回し方" (one development cycle) in [SETUP.md](./SETUP.md).
+In the CLI, `/subagents` switches between running subagent threads. The full cycle is described under "One development cycle" in [SETUP.md](./SETUP.md).
 
 ### Skills
 
@@ -247,7 +247,7 @@ If the message is `Cannot find module '.../_shared/cli.mjs'`, `skills/_shared/` 
 `scripts.test` runs in watch mode. Use `vitest run` for Vitest, or drop `--watch` for Jest.
 
 **A subagent edited files it was told not to touch**
-Instructions such as "don't touch the tests" or "don't change files" are promises made in the prompt, not guarantees. Codex custom agents can't override the parent session's sandbox settings. To enforce limits, see "制約を機械的に強制したい場合" (enforcing constraints) in [SETUP.md](./SETUP.md).
+Instructions such as "don't touch the tests" or "don't change files" are promises made in the prompt, not guarantees. Codex custom agents can't override the parent session's sandbox settings. To enforce limits, see "Enforcing constraints mechanically" in [SETUP.md](./SETUP.md).
 
 **The end of AGENTS.md is ignored**
 By default, Codex reads at most 32 KiB of it. Shorten the file or raise `project_doc_max_bytes` in `config.toml`.
