@@ -1,28 +1,28 @@
-# Codex のコマンド実行ルール（Starlark）
-# サンドボックスの外で実行されるコマンドに適用されます。
-# 複数のルールに一致した場合は、forbidden > prompt > allow の順に厳しいほうが勝ちます。
-# ルール機能は Codex 側で実験的な扱いです。仕様が変わったら公式ドキュメントに合わせてください。
+# Codex command rules (Starlark)
+# They apply to commands that run outside the sandbox.
+# When several rules match, the strictest wins: forbidden > prompt > allow.
+# Rules are an experimental Codex feature. If the format changes, follow the official documentation.
 
 prefix_rule(
     pattern = ["npm", "publish"],
     decision = "forbidden",
-    justification = "公開はユーザーが自分で行う",
+    justification = "Publishing is left to the user",
 )
 
 prefix_rule(
     pattern = ["npm", ["install", "i"], ["-g", "--global"]],
     decision = "forbidden",
-    justification = "グローバルインストールはプロジェクトの外を変更する",
+    justification = "Global installs change things outside the project",
 )
 
 prefix_rule(
     pattern = ["npm", ["install", "i", "ci", "uninstall", "update"]],
     decision = "prompt",
-    justification = "依存の追加・削除・更新は、ユーザーが承認してから行う",
+    justification = "Adding, removing or updating dependencies needs the user's approval",
 )
 
 prefix_rule(
     pattern = ["npx"],
     decision = "prompt",
-    justification = "任意のパッケージを取得して実行するため",
+    justification = "npx downloads and runs arbitrary packages",
 )

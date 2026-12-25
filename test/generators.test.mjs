@@ -36,7 +36,7 @@ describe('test-gen', () => {
     const { NODE_TEST_CONTEXT: _, ...env } = process.env;
     const run = spawnSync(process.execPath, ['--test', 'cart.test.js'], { cwd, env, encoding: 'utf8' });
     assert.notEqual(run.status, 0);
-    assert.match(run.stdout + run.stderr, /未記入/);
+    assert.match(run.stdout + run.stderr, /Not filled in/);
     assert.doesNotMatch(run.stdout + run.stderr, /SyntaxError/);
   });
 });

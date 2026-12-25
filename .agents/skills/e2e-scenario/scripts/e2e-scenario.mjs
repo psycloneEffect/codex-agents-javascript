@@ -1,27 +1,23 @@
-/** e2e-scenario 補助スクリプト: ユーザーストーリーから Gherkin または Playwright の骨組みを生成する。 */
+/** e2e-scenario helper script: generates a Gherkin or Playwright skeleton from a user story. */
 import { readFileSync } from 'node:fs';
 import { CliError, oneOf, readText, runCli } from '../../_shared/cli.mjs';
 
 const VERSION = '1.0.0';
-const STORY_FORMATS = [
-  /^As an? (?<role>.+?), I want (?:to )?(?<goal>.+?)(?:,? so that (?<benefit>.+))?$/i,
-  /^(?<role>.+?)として[、,]\s*(?<goal>.+?)たい[。.]?\s*(?:なぜなら|それは)?(?<benefit>.*)$/,
-];
-/** 受け入れ条件自体が異常系なら、派生の異常系シナリオは作らない */
-const NEGATIVE_HINT = /ない場合|エラー|失敗|不正|invalid|error|fail|without/i;
+const STORY_FORMAT = /^As (?<article>an?|the) (?<role>.+?), I want (?<goal>.+?)(?:,? so that (?<benefit>.+?))?\.?$/i;
+/** If an acceptance criterion is itself an error case, don't derive a separate error scenario from it */
+const NEGATIVE_HINT = /\b(?:invalid|error|fail(?:s|ed|ure)?|without|cannot|can't|unauthori[sz]ed|forbidden|no (?:matching|data|results?))\b/i;
 
 function parseStory(text) {
   const [first, ...rest] = text.split('\n').map((line) => line.trim()).filter(Boolean);
-  if (!first) throw new CliError('ストーリーが空です');
-  const groups = STORY_FORMATS.map((regex) => regex.exec(first)?.groups).find(Boolean);
-  if (!groups) throw new CliError("ストーリー形式を解釈できません: 「〜として、〜したい。」または 'As a ..., I want ...'");
-  // 日本語は動詞の連用形で切り出しているので「たい」を補う
-  const goal = /[ぁ-ん]$/.test(groups.goal) ? `${groups.goal}たい` : groups.goal;
+  if (!first) throw new CliError('The story is empty');
+  const groups = STORY_FORMAT.exec(first)?.groups;
+  if (!groups) throw new CliError("Can't parse the story. Use the form 'As a ..., I want ..., so that ...'");
   return {
-    role: groups.role,
-    goal,
-    benefit: (groups.benefit ?? '').replace(/^[\s。.]+|[\s。.]+$/g, ''),
-    criteria: rest.map((line) => line.replace(/^(?:[-*・]|\d+[.)])\s*/, '')),
+    role: `${groups.article.toLowerCase()} ${groups.role}`,
+    goal: groups.goal,
+    title: groups.goal.replace(/^to /i, '').replace(/^./, (c) => c.toUpperCase()),
+    benefit: (groups.benefit ?? '').trim(),
+    criteria: rest.map((line) => line.replace(/^(?:[-*]|\d+[.)])\s*/, '')),
   };
 }
 
@@ -29,16 +25,16 @@ function buildScenarios({ role, goal, criteria }) {
   return (criteria.length > 0 ? criteria : [goal]).flatMap((criterion) => {
     const scenarios = [{
       title: criterion, tag: 'happy',
-      given: [`${role}でログインしている`, 'TODO: 前提データ'],
-      when: [`TODO: 「${criterion}」を満たす操作`],
-      then: [criterion, 'TODO: 画面上の具体的な期待表示'],
+      given: [`I am signed in as ${role}`, 'TODO: preconditions and test data'],
+      when: [`TODO: the action that satisfies "${criterion}"`],
+      then: [criterion, 'TODO: the exact result shown on screen'],
     }];
     if (!NEGATIVE_HINT.test(criterion)) {
       scenarios.push({
-        title: `${criterion}（入力不正・権限なし）`, tag: 'negative',
-        given: ['TODO: 権限のないユーザー、または不正な入力値'],
-        when: [`TODO: 「${criterion}」の操作を試みる`],
-        then: ['エラーメッセージが表示される', 'データは変更されない'],
+        title: `${criterion} (invalid input or no permission)`, tag: 'negative',
+        given: ['TODO: a user without permission, or invalid input'],
+        when: [`TODO: attempt the action for "${criterion}"`],
+        then: ['an error message is shown', 'no data is changed'],
       });
     }
     return scenarios;
@@ -46,28 +42,27 @@ function buildScenarios({ role, goal, criteria }) {
 }
 
 const RENDERERS = {
-  gherkin: ({ role, goal, benefit }, scenarios) => [
-    '# language: ja',
-    `機能: ${goal}`,
-    `  ${role}として、${goal}`,
-    ...(benefit ? [`  なぜなら${benefit}`] : []),
+  gherkin: ({ role, goal, title, benefit }, scenarios) => [
+    `Feature: ${title}`,
+    `  As ${role}, I want ${goal}`,
+    ...(benefit ? [`  so that ${benefit}`] : []),
     ...scenarios.flatMap((scenario) => [
-      '', `  @${scenario.tag}`, `  シナリオ: ${scenario.title}`,
-      ...[['前提', scenario.given], ['もし', scenario.when], ['ならば', scenario.then]]
-        .flatMap(([keyword, steps]) => steps.map((text, i) => `    ${i === 0 ? keyword : 'かつ'} ${text}`)),
+      '', `  @${scenario.tag}`, `  Scenario: ${scenario.title}`,
+      ...[['Given', scenario.given], ['When', scenario.when], ['Then', scenario.then]]
+        .flatMap(([keyword, steps]) => steps.map((text, i) => `    ${i === 0 ? keyword : 'And'} ${text}`)),
     ]),
   ].join('\n'),
-  // fixme にしておき、中身のないテストが成功扱いになるのを防ぐ
-  playwright: ({ goal }, scenarios) => [
+  // Use fixme, so that an empty test is never counted as a pass
+  playwright: ({ title }, scenarios) => [
     "import { expect, test } from '@playwright/test';",
     '',
-    `test.describe(${JSON.stringify(goal)}, () => {`,
+    `test.describe(${JSON.stringify(title)}, () => {`,
     scenarios.map((scenario) => [
       `  test.fixme(${JSON.stringify(scenario.title)}, { tag: '@${scenario.tag}' }, async ({ page }) => {`,
-      ...scenario.given.map((text) => `    // 前提: ${text}`),
+      ...scenario.given.map((text) => `    // Given: ${text}`),
       "    await page.goto('/');",
-      ...scenario.when.map((text) => `    // もし: ${text}`),
-      ...scenario.then.map((text) => `    // ならば: ${text}`),
+      ...scenario.when.map((text) => `    // When: ${text}`),
+      ...scenario.then.map((text) => `    // Then: ${text}`),
       "    await expect(page.getByRole('heading')).toHaveText('TODO');",
       '  });',
     ].join('\n')).join('\n\n'),
@@ -77,8 +72,8 @@ const RENDERERS = {
 
 runCli(
   {
-    description: 'ユーザーストーリーと受け入れ条件から E2E シナリオの骨組みを生成する。',
-    usage: 'e2e-scenario.mjs <ストーリーファイル | -> [--format gherkin|playwright]',
+    description: 'Generates an E2E scenario skeleton from a user story and its acceptance criteria.',
+    usage: 'e2e-scenario.mjs <story file | -> [--format gherkin|playwright]',
     version: VERSION,
     options: { format: { type: 'string', default: 'gherkin' } },
     minPositionals: 1,
