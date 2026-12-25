@@ -4,8 +4,6 @@ Subagents and skills for [OpenAI Codex](https://developers.openai.com/codex), bu
 
 This is the Codex port of [claude-agents-javascript](https://github.com/psycloneEffect/claude-agents-javascript), which targets Claude Code. This README covers installation. The design rationale and the day-to-day workflow are in [SETUP.md](./SETUP.md).
 
-> **Language note:** The agent instructions, skills, `AGENTS.md.template` and SETUP.md are written in Japanese. Codex follows them whatever language you use in your prompts.
-
 ---
 
 ## Requirements
@@ -291,7 +289,7 @@ This also deletes anything you added to `checklist.md` or `incidents.md`. Remove
 ```text
 codex-agents-javascript/
 ├── README.md              This file (installation)
-├── SETUP.md               Design rationale and workflow (Japanese)
+├── SETUP.md               Design rationale and workflow
 ├── AGENTS.md.template     Template for project conventions
 ├── package.json           Tests for this repository only (don't copy)
 ├── test/                  Tests for the helper scripts (don't copy)
